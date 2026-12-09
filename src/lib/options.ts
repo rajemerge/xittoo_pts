@@ -1,0 +1,81 @@
+// Stored in the database as `value` (English). Shown in the UI as `label` (Nepali).
+export type Opt = { value: string; label: string };
+const o = (value: string, label: string): Opt => ({ value, label });
+
+export const OPTIONS = {
+  course: [
+    o("motorcycle_service_mechanic", "मोटरसाइकल सर्भिस मेकानिक (तह १)"),
+    o(
+      "light_vehicle_service_mechanic",
+      "लाइट सवारी साधन सर्भिस मेकानिक (तह १)",
+    ),
+  ],
+  gender: [o("female", "महिला"), o("male", "पुरुष"), o("other", "अन्य")],
+  marital: [
+    o("unmarried", "अविवाहित"),
+    o("married", "विवाहित"),
+    o("single", "एकल"),
+  ],
+  ethnic: [
+    o("khas_arya", "खस आर्य"),
+    o("janajati", "जनजाती"),
+    o("dalit", "दलित"),
+    o("madhesi", "मधेसी"),
+    o("other", "अन्य"),
+  ],
+  geography: [o("himal_pahad", "हिमाल/पहाड"), o("terai_madhesh", "तराई/मधेश")],
+  special: [
+    o("conflict_victim", "द्वन्द पीडित"),
+    o("flood_earthquake_victim", "बाढी/भुकम्प पीडित"),
+    o("disabled", "अपाङ्ग"),
+    o("freed_kamaiya_haliya", "मुक्त कमैया/हलिया"),
+    o("disadvantaged_group", "सुविधा वञ्चित समूह"),
+    o("martyr_family", "सहिद परिवार"),
+  ],
+  proof: [o("yes", "छ"), o("no", "छैन")],
+  motivation: [
+    o("learn_new_skill", "नयाँ सीप सिकेर रोजगारमा जानको लागी"),
+    o("sharpen_skill", "भएको सीपलाई तिखार्न र बढाउन"),
+    o("use_free_time", "फुर्सदको समयलाई सदुपयोग गर्न"),
+    o("foreign_employment", "वैदेशिक रोजगारमा जान"),
+  ],
+  education: [
+    o("literate", "साक्षर"),
+    o("class_8", "कक्षा ८ उत्तीर्ण"),
+    o("slc_see", "एस.एल.सी. / एस.ई.ई. उत्तीर्ण"),
+    o("higher_secondary", "उच्च माध्यमिक तह / १२ कक्षा उत्तीर्ण"),
+    o("bachelor_or_above", "स्नातक तह वा सो भन्दा माथि"),
+  ],
+  sources: [
+    o("newspaper", "पत्र पत्रिका"),
+    o("poster_pamphlet", "पोष्टर पम्प्लेट"),
+    o("fm_radio", "एफ.एम. रेडियो"),
+    o("training_institute", "तालीम दिने संस्था"),
+    o("facebook_website", "फेसबुक/वेबसाइट"),
+    o("local_government", "स्थानीय तह/कार्यालयहरु"),
+    o("relatives_friends", "आफन्त साथीहरु"),
+    o("organizations", "विभिन्न संघ संस्थाहरु"),
+    o("xittoosewa", "Xittoo Sewa"),
+  ],
+  employment: [
+    o("employed", "रोजगार (पूर्णकालीन/पार्ट टाइम/ज्यालादारी)"),
+    o("self_employed", "स्वरोजगार"),
+    o("unemployed", "बेरोजगार"),
+  ],
+  income: [
+    o("below_150k", "रु. १,५०,०००/- भन्दा कम"),
+    o("150k_250k", "रु. १,५०,०००/- देखि २,५०,०००/- सम्म"),
+    o("250k_350k", "रु. २,५०,०००/- देखि ३,५०,०००/- सम्म"),
+    o("350k_450k", "रु. ३,५०,०००/- देखि ४,५०,०००/- सम्म"),
+    o("above_450k", "रु. ४,५०,०००/- भन्दा बढी"),
+  ],
+  tested: [o("tested", "भएको"), o("not_tested", "नभएको")],
+} satisfies Record<string, Opt[]>;
+
+export type Group = keyof typeof OPTIONS;
+export const values = (g: Group) =>
+  OPTIONS[g].map((x) => x.value) as [string, ...string[]];
+export const labelOf = (g: Group, v?: string | null) =>
+  OPTIONS[g].find((x) => x.value === v)?.label ?? v ?? "";
+export const labelsOf = (g: Group, vs: unknown) =>
+  Array.isArray(vs) ? vs.map((v) => labelOf(g, v)).join(", ") : "";

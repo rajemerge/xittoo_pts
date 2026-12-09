@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Status {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Admin {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model Application {
+  id        Int      @id @default(autoincrement())
+  regNo     String?  @unique
+  status    Status   @default(PENDING)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  photo String?
+
+  // १. तालीम
+  course String
+
+  // २. व्यक्तिगत
+  nameNp        String
+  nameEn        String
+  municipality  String
+  ward          String
+  district      String
+  citizenshipNo String
+  issueDate     String
+  issueDistrict String
+  gender        String
+  dob           String
+  motherName    String
+  fatherName    String
+  marital       String
+  phone         String
+
+  // ३-७ सामाजिक
+  ethnicGroup   String
+  geography     String
+  caste         String
+  specialStatus Json
+  hasProof      String?
+
+  // ८-१० 
+  motivation      Json
+  motivationOther String?
+  education       String
+  sources         Json
+  sourceOther     String?
+
+  // ११. अघिल्लो तालीम
+  prevTrainings Json
+
+  // १२. रोजगार
+  employment String
+  orgName    String?
+  position   String?
+  duration   String?
+  monthlyIncome String?
+
+  // १३. आर्थिक
+  familySize   String
+  annualIncome String
+  incomeBand   String
+
+  @@index([status])
+  @@index([createdAt])
+}
