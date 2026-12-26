@@ -4,10 +4,17 @@ const o = (value: string, label: string): Opt => ({ value, label });
 
 export const OPTIONS = {
   course: [
-    o("motorcycle_service_mechanic", "मोटरसाइकल सर्भिस मेकानिक (तह १)"),
+    o(
+      "apprenticeship",
+      "प्रि-डिप्लोमा इन अटोमोबाइल इन्जिनियरिङ (Apprenticeship) – २४ महिना",
+    ),
+    o(
+      "motorcycle_service_mechanic",
+      "मोटरसाइकल सर्भिस मेकानिक (तह १) – ६५ दिन",
+    ),
     o(
       "light_vehicle_service_mechanic",
-      "लाइट सवारी साधन सर्भिस मेकानिक (तह १)",
+      "लाइट सवारी साधन सर्भिस मेकानिक (तह १) – ६५ दिन",
     ),
   ],
   gender: [o("female", "महिला"), o("male", "पुरुष"), o("other", "अन्य")],

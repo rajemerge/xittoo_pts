@@ -130,6 +130,37 @@ export default function ApplicationForm() {
 
       <Pick f={f} k="course" label="तालीम लिन चाहेको विषय" opts={O.course} />
 
+      {v.course === "apprenticeship" && (
+        <div className="rounded-xl bg-goldsoft p-4 sm:col-span-2">
+          <b>आवश्यक योग्यता तथा अन्तर्वार्ता सम्बन्धी जानकारी</b>
+
+          <ul className="list-disc pl-5 mt-2 space-y-1 text-sm leading-relaxed">
+            <li>कम्तीमा १६ वर्ष उमेर पूरा भएको नेपाली नागरिक हुनुपर्ने।</li>
+            <li>
+              SEE/SLC उत्तीर्ण वा SEE का सम्पूर्ण विषयको परीक्षामा सहभागी भएको
+              हुनुपर्ने।
+            </li>
+            <li>मानसिक र शारीरिक रूपमा प्रशिक्षण लिन सक्षम हुनुपर्ने।</li>
+            <li>
+              विशेष वर्ग (दलित, जनजाति, अपाङ्गता, मुस्लिम, मधेसी, दुर्गम क्षेत्र
+              तथा विपन्न) का लागि स्थानीय निकायको सिफारिस अनिवार्य।
+            </li>
+            <li>
+              <b>आवश्यक कागजात:</b> पासपोर्ट साइज फोटो २ प्रति (35mm × 45mm),
+              शैक्षिक प्रमाणपत्र/लब्धाङ्कपत्र वा परीक्षामा सहभागी भएको प्रमाण,
+              नागरिकता वा जन्मदर्ताको प्रमाणित प्रतिलिपि तथा आवश्यक परे स्थानीय
+              निकायको सिफारिस।
+            </li>
+            <li>
+              <b>अन्तर्वार्ता:</b> २०८३ माघ ०४ गते, सोमबार, बिहान ८:०० बजे।
+            </li>
+            <li>
+              <b>स्थान:</b> पनौती प्राविधिक शिक्षालय, काभ्रेपलाञ्चोक।
+            </li>
+          </ul>
+        </div>
+      )}
+
       <Sub>२. आवेदकको व्यक्तिगत जानकारी</Sub>
       <Text f={f} k="nameNp" label="नाम (देवनागरीमा)" ph="राम बहादुर तामाङ" />
       <Text
@@ -217,7 +248,7 @@ export default function ApplicationForm() {
       <Text f={f} k="sourceOther" label="अन्य" full req={false} />
       <Sub>११. यो भन्दा पहिले लिएको सीप सम्बन्धी तालीम</Sub>
       <div className="overflow-x-auto sm:col-span-2">
-        <table className="w-full min-w-[560px] border-separate border-spacing-x-0 border-spacing-y-2 text-left">
+        <table className="w-full min-w-140 border-separate border-spacing-x-0 border-spacing-y-2 text-left">
           <thead className="text-sm font-medium text-muted">
             <tr>
               <th>तालीमको नाम</th>
