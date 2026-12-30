@@ -28,56 +28,83 @@ model Application {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  photo String?
-
-  // १. तालीम
+  photo  String?
   course String
 
-  // २. व्यक्तिगत
   nameNp        String
   nameEn        String
-  municipality  String
-  ward          String
-  district      String
+  gender        String
+  dob           String
+  marital       String
   citizenshipNo String
   issueDate     String
   issueDistrict String
-  gender        String
-  dob           String
-  motherName    String
-  fatherName    String
-  marital       String
-  phone         String
 
-  // ३-७ सामाजिक
+  province     String
+  district     String
+  municipality String
+  ward         String
+  tole         String?
+
+  phone      String
+  email      String?
+  altPhone   String?
+  facebookId String?
+
+  sameAddress     Boolean @default(true)
+  curProvince     String?
+  curDistrict     String?
+  curMunicipality String?
+  curWard         String?
+  curTole         String?
+
+  motherName  String
+  motherPhone String?
+  fatherName  String
+  fatherPhone String?
+
+  guardianAddressType  String?
+  guardianName         String?
+  guardianRelation     String?
+  guardianPhone        String?
+  guardianMobile       String?
+  guardianProvince     String?
+  guardianDistrict     String?
+  guardianMunicipality String?
+  guardianWard         String?
+  guardianTole         String?
+
   ethnicGroup   String
   geography     String
   caste         String
   specialStatus Json
   hasProof      String?
 
-  // ८-१० 
+  education      String
+  institution    String?
+  address        String?
+  category       String?
+  year           String?
+  grade          String?
+  recommendation String?
+
+  prevTrainings   Json
   motivation      Json
   motivationOther String?
-  education       String
   sources         Json
   sourceOther     String?
 
-  // ११. अघिल्लो तालीम
-  prevTrainings Json
-
-  // १२. रोजगार
-  employment String
-  orgName    String?
-  position   String?
-  duration   String?
+  employment    String
+  orgName       String?
+  position      String?
+  duration      String?
   monthlyIncome String?
 
-  // १३. आर्थिक
   familySize   String
   annualIncome String
   incomeBand   String
 
-  @@index([status])
-  @@index([createdAt])
+  declaration Boolean @default(false)
+
+  @@index([status, createdAt])
 }

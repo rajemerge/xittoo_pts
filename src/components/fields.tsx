@@ -10,7 +10,6 @@ export type F = {
   toggle: (k: string, o: string) => void;
 };
 
-/** Plain text field. Uncontrolled (defaultValue) so any keyboard / IME — including Nepali Unicode — works natively. */
 export function Text({
   f,
   k,
@@ -63,6 +62,7 @@ export function Pick({
   opts,
   multi,
   stack,
+  fullWidth = false,
   req = true,
 }: {
   f: F;
@@ -71,10 +71,14 @@ export function Pick({
   opts: Opt[];
   multi?: boolean;
   stack?: boolean;
+  fullWidth?: boolean;
   req?: boolean;
 }) {
   return (
-    <fieldset className="grid gap-2 sm:col-span-2">
+    <fieldset
+      className={`grid min-w-0 gap-2 ${fullWidth ? "sm:col-span-2" : ""}`}
+    >
+      {" "}
       <legend className="mb-1 font-medium">
         {label}
         {req && !multi && <span className="text-err"> *</span>}
@@ -94,7 +98,10 @@ export function Pick({
             <span
               className={`block border-[1.5px] bg-white px-3.5 py-2 transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-gold ${stack ? "rounded-xl" : "rounded-full"} ${f.err[k] ? "border-err" : "border-line"}`}
             >
-              {o.label}
+              <span className="block">{o.label}</span>
+              {o.sub && (
+                <span className="block text-sm opacity-70">{o.sub}</span>
+              )}{" "}
             </span>
           </label>
         ))}
@@ -110,7 +117,6 @@ export const Sub = ({ children }: { children: React.ReactNode }) => (
   </h3>
 );
 
-/** Resize in the browser so phone photos (often 4–8 MB) upload quickly; output is always JPEG. */
 async function toJpeg(file: File, max = 800): Promise<Blob> {
   const bmp = await createImageBitmap(file);
   const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));

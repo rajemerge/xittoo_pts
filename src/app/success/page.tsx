@@ -1,4 +1,5 @@
 import { Masthead, Footer } from "@/components/Brand";
+import DownloadApplication from "@/components/paper/DownloadApplication";
 import { btnPrimary } from "@/lib/ui";
 
 export default async function Success({
@@ -22,6 +23,7 @@ export default async function Success({
           <p className="mb-5 text-sm text-muted">
             शिक्षालय वा Xittoo Sewa ले तपाईंले दिएको नम्बरमा सम्पर्क गर्नेछ।
           </p>
+          <DownloadApplication reg={reg} />
           <a className={btnPrimary} href="/">
             नयाँ आवेदन भर्नुहोस्
           </a>

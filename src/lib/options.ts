@@ -1,42 +1,39 @@
-// Stored in the database as `value` (English). Shown in the UI as `label` (Nepali).
-export type Opt = { value: string; label: string };
-const o = (value: string, label: string): Opt => ({ value, label });
+import { COURSES, ORGS } from "./courses";
+
+export type Opt = { value: string; label: string; sub?: string };
+const o = (value: string, label: string, sub?: string): Opt => ({
+  value,
+  label,
+  sub,
+});
 
 export const OPTIONS = {
-  course: [
-    o(
-      "apprenticeship",
-      "प्रि-डिप्लोमा इन अटोमोबाइल इन्जिनियरिङ (Apprenticeship) – २४ महिना",
-    ),
-    o(
-      "motorcycle_service_mechanic",
-      "मोटरसाइकल सर्भिस मेकानिक (तह १) – ६५ दिन",
-    ),
-    o(
-      "light_vehicle_service_mechanic",
-      "लाइट सवारी साधन सर्भिस मेकानिक (तह १) – ६५ दिन",
-    ),
-  ],
+  course: COURSES.map((c) => o(c.value, c.label, ORGS[c.org].name)),
   gender: [o("female", "महिला"), o("male", "पुरुष"), o("other", "अन्य")],
   marital: [
     o("unmarried", "अविवाहित"),
     o("married", "विवाहित"),
-    o("single", "एकल"),
+    o("separated", "छुट्टिएका"),
+    o("divorced", "पारपाचुके"),
+    o("widowed", "बिदुर/विधवा"),
   ],
   ethnic: [
     o("khas_arya", "खस आर्य"),
     o("janajati", "जनजाती"),
     o("dalit", "दलित"),
     o("madhesi", "मधेसी"),
-    o("other", "अन्य"),
+    o("religious_minority", "धार्मिक अल्पसंख्यक"),
   ],
-  geography: [o("himal_pahad", "हिमाल/पहाड"), o("terai_madhesh", "तराई/मधेश")],
+  geography: [o("MOUNTAIN", "हिमाल"), o("HILL", "पहाड"), o("TERAI", "तराई")],
   special: [
     o("conflict_victim", "द्वन्द पीडित"),
     o("flood_earthquake_victim", "बाढी/भुकम्प पीडित"),
     o("disabled", "अपाङ्ग"),
-    o("freed_kamaiya_haliya", "मुक्त कमैया/हलिया"),
-    o("disadvantaged_group", "सुविधा वञ्चित समूह"),
+    o("freed_kamaiya", "मुक्त कमैया"),
+    o("freed_kamlari", "मुक्त कमलरी"),
+    o("freed_haliya", "मुक्त हलिया"),
+    o("hiv_infected", "एचआइभि संक्रमित"),
+    o("landless_squatter", "सुकुम्वासी"),
     o("martyr_family", "सहिद परिवार"),
   ],
   proof: [o("yes", "छ"), o("no", "छैन")],
@@ -53,6 +50,13 @@ export const OPTIONS = {
     o("higher_secondary", "उच्च माध्यमिक तह / १२ कक्षा उत्तीर्ण"),
     o("bachelor_or_above", "स्नातक तह वा सो भन्दा माथि"),
   ],
+  school_type: [
+    o("community", "सामुदायिक"),
+    o("government", "सरकारी"),
+    o("private", "निजी"),
+    o("other", "अन्य"),
+  ],
+  has_industry_recommendation: [o("yes", "छ"), o("no", "छैन")],
   sources: [
     o("newspaper", "पत्र पत्रिका"),
     o("poster_pamphlet", "पोष्टर पम्प्लेट"),

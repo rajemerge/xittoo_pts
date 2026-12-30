@@ -30,9 +30,9 @@ export function Masthead({
           </div>
         </div>
         <div className="flex items-center justify-between gap-4">
-          <small className="text-[15px] text-[#C9D3EE]">
+          {/* <small className="text-[15px] text-[#C9D3EE]">
             पनौती प्राविधिक शिक्षालय · पनौती ०६, काभ्रेपलाञ्चोक
-          </small>
+          </small> */}
           {loggedIn && (
             <form action={logoutAction}>
               <button className="rounded-full border border-white/40 px-4 py-1 text-sm hover:bg-white/10">

@@ -1,0 +1,11 @@
+.nbpi,.nbpi *{box-sizing:border-box}
+.nbpi{color:#111;font:10.5pt/1.5 "Noto Sans Devanagari",Kalimati,Mangal,sans-serif}
+.nbpi .pg{width:210mm;min-height:297mm;background:#fff;padding:10mm 15mm;display:flex;flex-direction:column;position:relative}
+.nbpi header{display:flex;gap:8mm;text-align:center}.nbpi header>img,.nbpi .logo-box{width:34mm;height:max-content;flex:none}.nbpi .logo-box{height:34mm;border:1px solid #000}.nbpi .title{flex:1}
+.nbpi h1,.nbpi h2,.nbpi h3,.nbpi p{margin:0;font-weight:700}.nbpi p{font-weight:400}.nbpi h1{font-size:21pt}.nbpi h3{font-size:15pt}.nbpi h2{font-size:14pt;margin-top:2mm}
+.nbpi .photo{align-self:flex-end;width:34mm;height:40mm;flex:none;border:1px solid #000;display:grid;place-items:center;font-size:9.5pt;margin-bottom:-12mm;overflow:hidden}.nbpi .photo img{width:100%;height:100%;object-fit:cover}
+.nbpi .r{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2mm;margin-top:3.2mm}.nbpi .r.g{column-gap:9mm}.nbpi .r.in{padding-left:14mm}
+.nbpi .line{min-width:12mm;min-height:1.5em;border-bottom:1.5px dotted #333;color:#00228a;padding:0 2px;overflow-wrap:anywhere}
+.nbpi .line.short{width:40mm}.nbpi .line.mid{width:60mm}.nbpi .up{text-transform:uppercase}
+.nbpi .tick{display:inline-grid;place-items:center;width:6mm;height:4.6mm;border:1px solid #8592ae;vertical-align:middle;font-style:normal;font-size:9pt;line-height:1}.nbpi .tick.on{background:#14306b;color:#fff}.nbpi table{border-collapse:collapse;width:100%;margin-top:2mm}.nbpi th,.nbpi td{border:1px solid #000;padding:1mm 2mm;text-align:left;height:7mm}.nbpi td:first-child{width:14mm}
+.nbpi footer{margin-top:auto;border-top:1px solid #555;text-align:center;padding-top:1mm;font-size:10pt}
